@@ -28,6 +28,7 @@ using Lusas.LPI;
 using BH.Engine.Spatial;
 using BH.Engine.Structure;
 using BH.Engine.Adapter;
+using BH.Engine.Adapters.Lusas;
 
 namespace BH.Adapter.Lusas
 {
@@ -93,10 +94,12 @@ namespace BH.Adapter.Lusas
                 lusasGeometricLine.setValue("elementType", "3D Thick Beam");
                 if (CreateProfile(sectionProperty.DescriptionOrName(), sectionProperty.SectionProfile as dynamic))
                     if (!(sectionProperty.SectionProfile is TaperedProfile))
-                        lusasGeometricLine.setFromLibrary("User Sections", "Local", sectionProperty.DescriptionOrName(), 0, 0);
+                    {
+                        var orientation = sectionProperty.SectionProfile.ILusasOrientation();
+
+                        lusasGeometricLine.setFromLibrary("User Sections", "Local", sectionProperty.DescriptionOrName(), orientation.Item1, orientation.Item2);
+                    }
             }
-
-
             return lusasGeometricLine;
         }
 
@@ -111,7 +114,11 @@ namespace BH.Adapter.Lusas
                 lusasGeometricLine.setValue("elementType", "3D Thick Beam");
                 if (CreateProfile(sectionProperty.DescriptionOrName(), sectionProperty.SectionProfile as dynamic))
                     if (!(sectionProperty.SectionProfile is TaperedProfile))
-                        lusasGeometricLine.setFromLibrary("User Sections", "Local", sectionProperty.DescriptionOrName(), 0, 0);
+                    {
+                        var orientation = sectionProperty.SectionProfile.ILusasOrientation();
+
+                        lusasGeometricLine.setFromLibrary("User Sections", "Local", sectionProperty.DescriptionOrName(), orientation.Item1, orientation.Item2);
+                    }
             }
             return lusasGeometricLine;
         }
@@ -135,7 +142,11 @@ namespace BH.Adapter.Lusas
                 lusasGeometricLine.setValue("elementType", "3D Thick Beam");
                 if (CreateProfile(sectionProperty.DescriptionOrName(), sectionProperty.SectionProfile as dynamic))
                     if (!(sectionProperty.SectionProfile is TaperedProfile))
-                        lusasGeometricLine.setFromLibrary("User Sections", "Local", sectionProperty.DescriptionOrName(), 0, 0);
+                    {
+                        var orientation = sectionProperty.SectionProfile.ILusasOrientation();
+
+                        lusasGeometricLine.setFromLibrary("User Sections", "Local", sectionProperty.DescriptionOrName(), orientation.Item1, orientation.Item2);
+                    }
             }
             return lusasGeometricLine;
         }
@@ -151,7 +162,11 @@ namespace BH.Adapter.Lusas
                 lusasGeometricLine.setValue("elementType", "3D Thick Beam");
                 if (CreateProfile(sectionProperty.DescriptionOrName(), sectionProperty.SectionProfile as dynamic))
                     if (!(sectionProperty.SectionProfile is TaperedProfile))
-                        lusasGeometricLine.setFromLibrary("User Sections", "Local", sectionProperty.DescriptionOrName(), 0, 0);
+                    {
+                        var orientation = sectionProperty.SectionProfile.ILusasOrientation();
+
+                        lusasGeometricLine.setFromLibrary("User Sections", "Local", sectionProperty.DescriptionOrName(), orientation.Item1, orientation.Item2);
+                    }
             }
             return lusasGeometricLine;
         }
@@ -167,7 +182,11 @@ namespace BH.Adapter.Lusas
                 lusasGeometricLine.setValue("elementType", "3D Thick Beam");
                 if (CreateProfile(sectionProperty.DescriptionOrName(), sectionProperty.SectionProfile as dynamic))
                     if (!(sectionProperty.SectionProfile is TaperedProfile))
-                        lusasGeometricLine.setFromLibrary("User Sections", "Local", sectionProperty.DescriptionOrName(), 0, 0);
+                    {
+                        var orientation = sectionProperty.SectionProfile.ILusasOrientation();
+
+                        lusasGeometricLine.setFromLibrary("User Sections", "Local", sectionProperty.DescriptionOrName(), orientation.Item1, orientation.Item2);
+                    }
             }
             return lusasGeometricLine;
         }
@@ -421,7 +440,10 @@ namespace BH.Adapter.Lusas
                     profileName = $"{name}-{keys[i]:G3}";
 
                 CreateProfile(profileName, iProfile as dynamic);
-                lusasGeometricLine.setFromLibrary("User Sections", "Local", profileName, 0, 0, i);
+
+                var orientation = iProfile.ILusasOrientation();
+
+                lusasGeometricLine.setFromLibrary("User Sections", "Local", profileName, orientation.Item1, orientation.Item2, i);
                 if (i == 0)
                 {
                     lusasGeometricLine.setInterpolation("Constant", (double)keys[i], i);
