@@ -35,6 +35,7 @@ using Lusas.LPI;
 using BH.Engine.Structure;
 using BH.oM.Adapters.Lusas.Fragments;
 using BH.Engine.Base;
+using BH.Engine.Lusas;
 
 namespace BH.Adapter.Lusas
 {
@@ -172,7 +173,7 @@ namespace BH.Adapter.Lusas
 
                 if (ey0 != 0 || ez0 != 0)
                 {
-                    string baseName = bar.SectionProperty.DescriptionOrName();
+                    string baseName = bar.SectionProperty.SectionName();
                     string offsetName = baseName + "|ey:" + ey0 + "|ez:" + ez0;
 
                     IFAttribute lusasOffsetGeom;
