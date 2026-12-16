@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -131,13 +131,6 @@ namespace BH.Adapter.Lusas
         [Output("adapter", "Adapter for Lusas.")]
         public LusasV230Adapter(string filePath, LusasSettings lusasSettings = null, bool active = false)
 #else
-        [PreviousVersion("10.0", "BH.Adapter.Lusas.LusasV17Adapter(System.String, BH.oM.Adapters.Lusas.LusasSettings, System.Boolean)")]
-        [PreviousVersion("10.0", "BH.Adapter.Lusas.LusasV18Adapter(System.String, BH.oM.Adapters.Lusas.LusasSettings, System.Boolean)")]
-        [PreviousVersion("10.0", "BH.Adapter.Lusas.LusasV19Adapter(System.String, BH.oM.Adapters.Lusas.LusasSettings, System.Boolean)")]
-        [PreviousVersion("10.0", "BH.Adapter.Lusas.LusasV191Adapter(System.String, BH.oM.Adapters.Lusas.LusasSettings, System.Boolean)")]
-        [PreviousVersion("10.0", "BH.Adapter.Lusas.LusasV200Adapter(System.String, BH.oM.Adapters.Lusas.LusasSettings, System.Boolean)")]
-        [PreviousVersion("10.0", "BH.Adapter.Lusas.LusasV210Adapter(System.String, BH.oM.Adapters.Lusas.LusasSettings, System.Boolean)")]
-        [PreviousVersion("10.0", "BH.Adapter.Lusas.LusasV211Adapter(System.String, BH.oM.Adapters.Lusas.LusasSettings, System.Boolean)")]
         [Description("Adapter to connect to a Lusas .mdl file.")]
         [Input("filePath", "Path to the Lusas .mdl file to be used.")]
         [Input("lusasSettings", "General settings that are applicable to all actions performed by this adapter, e.g. merge tolerance to be used.")]
@@ -266,3 +259,4 @@ namespace BH.Adapter.Lusas
 
     }
 }
+
