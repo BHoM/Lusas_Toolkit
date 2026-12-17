@@ -20,12 +20,13 @@
  * along with this code. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.      
  */
 
+using System;
+using System.ComponentModel;
+using BH.oM.Base.Attributes;
 using BH.oM.Structure.SectionProperties;
 using BH.oM.Spatial.ShapeProfiles;
-using BH.oM.Base.Attributes;
-using System.ComponentModel;
 
-namespace BH.Engine.Lusas
+namespace BH.Engine.Adapters.Lusas
 {
     public static partial class Query
     {
@@ -37,72 +38,75 @@ namespace BH.Engine.Lusas
             if (section == null)
                 return null;
 
-            // Preserve names explicitly assigned by the user.
-           string name = !string.IsNullOrWhiteSpace(section.Name)
+            string name = !string.IsNullOrWhiteSpace(section.Name)
                 ? section.Name
                 : ((dynamic)section).DescriptionOrName();
 
-            if (section is IGeometricalSection geometricalSection)
+            // Remove an existing orientation suffix before generating a new one.
+            string[] suffixes = { " [MirrorZ MirrorY]", " [MirrorZ]", " [MirrorY]" };
+
+            foreach (string suffix in suffixes)
             {
-                IProfile profile = geometricalSection.SectionProfile;
-
-                if (profile is AngleProfile angle)
+                if (name.EndsWith(suffix, StringComparison.Ordinal))
                 {
-                    if (angle.MirrorAboutLocalZ)
-                        name += " MirrorZ";
-
-                    if (angle.MirrorAboutLocalY)
-                        name += " MirrorY";
-                }
-                else if (profile is ChannelProfile channel)
-                {
-                    if (channel.MirrorAboutLocalZ)
-                        name += " MirrorZ";
-                }
-                else if (profile is ZSectionProfile zSection)
-                {
-                    if (zSection.MirrorAboutLocalZ)
-                        name += " MirrorZ";
-                }
-                else if (profile is TSectionProfile tee)
-                {
-                    if (tee.MirrorAboutLocalY)
-                        name += " MirrorY";
-                }
-                else if (profile is TaperedProfile tapered)
-                {
-                    foreach (IProfile subProfile in tapered.Profiles.Values)
-                    {
-                        if (subProfile is AngleProfile taperedAngle)
-                        {
-                            if (taperedAngle.MirrorAboutLocalZ && !name.Contains(" MirrorZ"))
-                                name += " MirrorZ";
-
-                            if (taperedAngle.MirrorAboutLocalY && !name.Contains(" MirrorY"))
-                                name += " MirrorY";
-                        }
-                        else if (subProfile is ChannelProfile taperedChannel)
-                        {
-                            if (taperedChannel.MirrorAboutLocalZ && !name.Contains(" MirrorZ"))
-                                name += " MirrorZ";
-                        }
-                        else if (subProfile is ZSectionProfile taperedZSection)
-                        {
-                            if (taperedZSection.MirrorAboutLocalZ && !name.Contains(" MirrorZ"))
-                                name += " MirrorZ";
-                        }
-                        else if (subProfile is TSectionProfile taperedTee)
-                        {
-                            if (taperedTee.MirrorAboutLocalY && !name.Contains(" MirrorY"))
-                                name += " MirrorY";
-                        }
-
-                    }
+                    name = name.Substring(0, name.Length - suffix.Length);
+                    break;
                 }
             }
-            
+
+            if (section is IGeometricalSection geometricalSection)
+            {
+                bool mirrorZ;
+                bool mirrorY;
+
+                GetMirrorFlags(geometricalSection.SectionProfile, out mirrorZ, out mirrorY);
+
+                if (mirrorZ && mirrorY)
+                    name += " [MirrorZ MirrorY]";
+                else if (mirrorZ)
+                    name += " [MirrorZ]";
+                else if (mirrorY)
+                    name += " [MirrorY]";
+            }
 
             return name;
+        }
+
+        private static void GetMirrorFlags(IProfile profile, out bool mirrorZ, out bool mirrorY)
+        {
+            mirrorZ = false;
+            mirrorY = false;
+
+            if (profile is AngleProfile angle)
+            {
+                mirrorZ = angle.MirrorAboutLocalZ;
+                mirrorY = angle.MirrorAboutLocalY;
+            }
+            else if (profile is ChannelProfile channel)
+            {
+                mirrorZ = channel.MirrorAboutLocalZ;
+            }
+            else if (profile is ZSectionProfile zSection)
+            {
+                mirrorZ = zSection.MirrorAboutLocalZ;
+            }
+            else if (profile is TSectionProfile tee)
+            {
+                mirrorY = tee.MirrorAboutLocalY;
+            }
+            else if (profile is TaperedProfile tapered)
+            {
+                foreach (IProfile subProfile in tapered.Profiles.Values)
+                {
+                    bool subMirrorZ;
+                    bool subMirrorY;
+
+                    GetMirrorFlags(subProfile, out subMirrorZ, out subMirrorY);
+
+                    mirrorZ |= subMirrorZ;
+                    mirrorY |= subMirrorY;
+                }
+            }
         }
     }
 }

@@ -35,7 +35,7 @@ using Lusas.LPI;
 using BH.Engine.Structure;
 using BH.oM.Adapters.Lusas.Fragments;
 using BH.Engine.Base;
-using BH.Engine.Lusas;
+using BH.Engine.Adapters.Lusas;
 
 namespace BH.Adapter.Lusas
 {

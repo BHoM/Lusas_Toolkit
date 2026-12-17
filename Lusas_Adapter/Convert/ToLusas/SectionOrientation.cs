@@ -25,7 +25,7 @@ using BH.oM.Spatial.ShapeProfiles;
 
 namespace BH.Engine.Adapters.Lusas
 {
-    public static partial class Convert
+    internal static class SectionOrientation
     {
         // LUSAS mirror option indices:
         // 0 = none, 1 = mirror about Y, 2 = mirror about Z.
@@ -103,5 +103,54 @@ namespace BH.Engine.Adapters.Lusas
                 Item2 = c_MirrorNone
             };
         }
+        internal static Output<bool, bool> BHoMMirrorFlags(int sectionType, int rotation, int mirror)
+        {
+            bool mirrorZ = mirror == c_MirrorAboutZ;
+            bool mirrorY = mirror == c_MirrorAboutY;
+            bool rotated180 = rotation == c_Rotation180;
+
+            bool bhomMirrorZ = !(rotated180 ^ mirrorZ);
+            bool bhomMirrorY = rotated180 ^ mirrorY;
+
+            switch (sectionType)
+            {
+                case 7: // Angle
+                    return new Output<bool, bool>
+                    {
+                        Item1 = bhomMirrorZ,
+                        Item2 = bhomMirrorY
+                    };
+
+                case 8: // Tee
+                    return new Output<bool, bool>
+                    {
+                        Item1 = false,
+                        Item2 = bhomMirrorY
+                    };
+
+                case 10: // Channel
+                    return new Output<bool, bool>
+                    {
+                        Item1 = bhomMirrorZ,
+                        Item2 = false
+                    };
+
+                case 16: // Z-section
+                    return new Output<bool, bool>
+                    {
+                        Item1 = bhomMirrorZ ^ bhomMirrorY,
+                        Item2 = false
+                    };
+
+                default:
+                    return new Output<bool, bool>
+                    {
+                        Item1 = false,
+                        Item2 = false
+                    };
+            }
+        }
+
     }
+
 }

@@ -37,8 +37,8 @@ namespace BH.Engine.Adapters.Lusas.Object_Comparer.Equality_Comparer
                 return false;
 
             return string.Equals(
-                BH.Engine.Lusas.Query.SectionName(section1),
-                BH.Engine.Lusas.Query.SectionName(section2),
+                BH.Engine.Adapters.Lusas.Query.SectionName(section1),
+                BH.Engine.Adapters.Lusas.Query.SectionName(section2),
                 StringComparison.Ordinal);
         }
 
@@ -47,7 +47,7 @@ namespace BH.Engine.Adapters.Lusas.Object_Comparer.Equality_Comparer
             if (ReferenceEquals(section, null))
                 return 0;
 
-            string name = BH.Engine.Lusas.Query.SectionName(section);
+            string name = BH.Engine.Adapters.Lusas.Query.SectionName(section);
 
             return StringComparer.Ordinal.GetHashCode(name ?? string.Empty);
         }
