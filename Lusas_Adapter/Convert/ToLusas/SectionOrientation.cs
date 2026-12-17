@@ -38,6 +38,8 @@ namespace BH.Engine.Adapters.Lusas
         private const int c_RotationNone = 0;
         private const int c_Rotation180 = 2;
 
+        // Converts BHoM profile mirror flags to LUSAS rotation and mirror options.
+        // Item1 = LUSAS rotation, Item2 = LUSAS mirror.
         internal static Output<int, int> ILusasOrientation(this IProfile profile)
         {
             return LusasOrientation(profile as dynamic);
@@ -103,6 +105,8 @@ namespace BH.Engine.Adapters.Lusas
                 Item2 = c_MirrorNone
             };
         }
+
+        // Converts LUSAS rotation and mirror flags back to BHoM profile mirror flags.
         internal static Output<bool, bool> BHoMMirrorFlags(int sectionType, int rotation, int mirror)
         {
             bool mirrorZ = mirror == c_MirrorAboutZ;

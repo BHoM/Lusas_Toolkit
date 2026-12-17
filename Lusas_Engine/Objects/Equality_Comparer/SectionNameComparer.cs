@@ -26,8 +26,10 @@ using BH.oM.Structure.SectionProperties;
 
 namespace BH.Engine.Adapters.Lusas.Object_Comparer.Equality_Comparer
 {
+    // Compares section properties using orientation-aware names to distinguish mirrored sections.
     public class SectionNameComparer : IEqualityComparer<ISectionProperty>
     {
+        // Sections are considered equal if their orientation-aware names match.
         public bool Equals(ISectionProperty section1, ISectionProperty section2)
         {
             if (ReferenceEquals(section1, section2))
@@ -42,6 +44,7 @@ namespace BH.Engine.Adapters.Lusas.Object_Comparer.Equality_Comparer
                 StringComparison.Ordinal);
         }
 
+        // Uses the same section name as Equals to ensure consistent hashing.
         public int GetHashCode(ISectionProperty section)
         {
             if (ReferenceEquals(section, null))
