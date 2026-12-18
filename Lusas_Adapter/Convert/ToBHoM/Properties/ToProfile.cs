@@ -37,6 +37,31 @@ namespace BH.Adapter.Adapters.Lusas
 
             IProfile profile = null;
 
+            bool mirrorZ = false;
+            bool mirrorY = false;
+
+            IFGeometricLine geometricLine = lusasAttribute as IFGeometricLine;
+
+            if (geometricLine != null)
+            {
+                int lusasMirror = geometricLine.getMirrorFlag(i);
+                int lusasRotation = geometricLine.getRotateFlag(i);
+
+                if (lusasRotation == 1 || lusasRotation == 3)
+                {
+                    BH.Engine.Base.Compute.RecordWarning(
+                        "LUSAS section rotation of 90 or 270 degrees cannot be represented by BHoM mirror flags. Rotation is treated as zero.");
+
+                    lusasRotation = 0;
+                }
+
+                var flags = BH.Engine.Adapters.Lusas.SectionOrientation.BHoMMirrorFlags(
+                    sectionType, lusasRotation, lusasMirror);
+
+                mirrorZ = flags.Item1;
+                mirrorY = flags.Item2;
+            }
+
             switch (sectionType)
             {
                 case 1:
@@ -94,7 +119,9 @@ namespace BH.Adapter.Adapters.Lusas
                             lusasAttribute.getValue("tw",i),
                             lusasAttribute.getValue("tf",i),
                             lusasAttribute.getValue("r1",i),
-                            lusasAttribute.getValue("r2",i)
+                            lusasAttribute.getValue("r2",i),
+                            mirrorZ,
+                            mirrorY
                         );
                         break;
                     }
@@ -106,7 +133,8 @@ namespace BH.Adapter.Adapters.Lusas
                             lusasAttribute.getValue("tw",i),
                             lusasAttribute.getValue("tf",i),
                             lusasAttribute.getValue("r", i),
-                            lusasAttribute.getValue("r", i)
+                            lusasAttribute.getValue("r", i),
+                            mirrorY
                         );
                         break;
                     }
@@ -118,7 +146,8 @@ namespace BH.Adapter.Adapters.Lusas
                             lusasAttribute.getValue("tw", i),
                             lusasAttribute.getValue("tf", i),
                             lusasAttribute.getValue("r", i),
-                            lusasAttribute.getValue("r", i)
+                            lusasAttribute.getValue("r", i),
+                            mirrorZ
                         );
                         break;
                     }

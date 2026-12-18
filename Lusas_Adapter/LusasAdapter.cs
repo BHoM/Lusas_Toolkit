@@ -162,7 +162,7 @@ namespace BH.Adapter.Lusas
                     {typeof(IMaterialFragment), new NameOrDescriptionComparer() },
                     {typeof(LinkConstraint), new NameOrDescriptionComparer() },
                     {typeof(ISurfaceProperty), new NameOrDescriptionComparer() },
-                    {typeof(ISectionProperty), new NameOrDescriptionComparer() },
+                    {typeof(ISectionProperty), new Engine.Adapters.Lusas.Object_Comparer.Equality_Comparer.SectionNameComparer() },
                     {typeof(Constraint6DOF), new NameOrDescriptionComparer() },
                     {typeof(ILoad), new BHoMObjectNameComparer() },
                     {typeof(Loadcase), new BHoMObjectNameComparer()},
