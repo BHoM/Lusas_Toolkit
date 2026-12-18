@@ -39,8 +39,8 @@ namespace BH.Engine.Adapters.Lusas
                 return null;
 
             string name = !string.IsNullOrWhiteSpace(section.Name)
-                ? section.Name
-                : ((dynamic)section).DescriptionOrName();
+            ? section.Name
+            : BH.Engine.Structure.Query.DescriptionOrName(section);
 
             // Remove an existing orientation suffix before generating a new one.
             string[] suffixes = { " [MirrorZ MirrorY]", " [MirrorZ]", " [MirrorY]" };
